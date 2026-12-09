@@ -114,6 +114,18 @@ export class ProletarianWizardSettingsTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
+			.setName("Task count in columns")
+			.setDesc("Add a count of tasks in each of the task columns of the planning view")
+			.addToggle((toggle) => 
+				toggle
+					.setValue(this.plugin.settings.enableTaskCountInColumnHeaders)
+					.onChange(async (value) => {
+						this.plugin.settings.enableTaskCountInColumnHeaders = value;
+						await this.plugin.saveSettings();
+						this.plugin.refreshPlanningViews();
+					})),
+
+		new Setting(containerEl)
 			.setName("Selected tasks in separate columns")
 			.setDesc("Show selected tasks in a separate column in the planning view")
 			.addToggle((toggle) =>

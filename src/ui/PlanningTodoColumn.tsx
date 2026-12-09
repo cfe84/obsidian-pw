@@ -62,6 +62,10 @@ export function PlanningTodoColumn({icon, title, planningSettings, selectedTasks
   const hasSelectedTodos = !isSelectedTasksColumn && selectedTodos.length > 0;
   const hasRegularTodos = regularTodos.length > 0;
   const hasDelegatedTodos = delegatedTodos.length > 0;
+  const taskCount =
+    regularTodos.length +
+    delegatedTodos.length +
+    (hasSelectedTodos ? selectedTodos.length : 0);
 
   const [hoverClassName, setHoverClassName] = React.useState(CLASSNAME_NORMAL);
   const [isTitleActionRunning, setIsTitleActionRunning] = React.useState(false);
@@ -130,6 +134,9 @@ export function PlanningTodoColumn({icon, title, planningSettings, selectedTasks
           {titleAction.icon}
         </button>
       )}
+	  {settings.enableTaskCountInColumnHeaders && (
+		<div className="pw-planning-column-title-task-count">{taskCount || "No"} task{taskCount > 1 && "s"}</div>
+	  )}
     </div>
     <div 
       className={`pw-planning-column-content 
