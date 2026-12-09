@@ -128,6 +128,13 @@
     opacity: 0.7;
 }
 
+.pw-planning-column-title-task-count {
+    font-weight: lighter;
+    font-size: .75em;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
 .pw-planning-column-content {
     padding: 8px;
     font-size: .8em;
